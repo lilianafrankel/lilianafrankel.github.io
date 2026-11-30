@@ -83,6 +83,23 @@ summary {
   cursor: pointer;
 }
 summary:hover { color: #8e1b10; }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: '';
+  display: inline-block;
+  border-left: 14px solid currentColor;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  margin-right: 16px;
+}
+details[open] > summary::before {
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 14px solid currentColor;
+  border-bottom: 0;
+  margin-right: 14px;
+}
 
 /* Row of visuals: same height, natural proportions, spanning the page.
    script.js sets each image's width ratio automatically. */
