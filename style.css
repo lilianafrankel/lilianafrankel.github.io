@@ -95,13 +95,14 @@ summary:hover { color: #8e1b10; }
 .collage img {
   flex: 1 1 0%;
   min-width: 0;
-  height: auto;
+  height: 288px;
+  object-fit: cover;
   display: block;
 }
 .collage .video {
   flex: 1.778 1 0%;
   min-width: 0;
-  aspect-ratio: 16 / 9;
+  height: 288px;
   position: relative;
 }
 .collage .video iframe {
