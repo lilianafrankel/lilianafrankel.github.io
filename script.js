@@ -30,6 +30,7 @@ document.querySelectorAll('details').forEach(function (d) {
         var url = 'https://www.youtube.com/embed/' + id +
           '?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1';
         if (v.dataset.loop) url += '&loop=1&playlist=' + id;
+        if (v.dataset.start) url += '&start=' + v.dataset.start;
         frame.src = url;
       } else {
         frame.removeAttribute('src');
