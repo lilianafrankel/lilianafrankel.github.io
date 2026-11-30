@@ -46,11 +46,10 @@ nav a:hover { color: #000; }
 .toggle button:hover { color: #145214; }
 main {
   box-sizing: border-box;
-  padding: 36px 1rem 36px 100px;
+  padding: 36px 36px 36px 100px;
   background-image: linear-gradient(transparent 35px, #bcd6ee 35px);
   background-size: 100% 36px;
 }
-main > * { max-width: 540px; }
 p { margin: 0 0 36px 0; }
 .work-item { margin-bottom: 36px; }
 .work-item h3 { margin: 0; }
@@ -70,10 +69,21 @@ main a:hover { color: #000; }
 .work-item h3 a { color: #c0392b; }
 .work-item h3 a:hover { color: #8e1b10; }
 
-.back { order: 0; font-size: 30px; text-decoration: none; color: #888; }
+/* ---------- Project pages ---------- */
+
+.back { font-size: 30px; text-decoration: none; color: #888; }
 .back:hover { color: #000; }
-.video { height: 324px; margin-bottom: 36px; }
-.video iframe { width: 100%; height: 100%; border: 0; }
+
+/* Header strip at the top of a project page (cropped). To show the whole
+   photo instead, change "height: 324px" to "height: auto". */
+.banner {
+  display: block;
+  width: 100%;
+  height: 324px;
+  object-fit: cover;
+  margin-bottom: 36px;
+}
+
 details { margin-bottom: 36px; }
 summary {
   font-family: "Courier New", Courier, monospace;
@@ -83,5 +93,49 @@ summary {
   cursor: pointer;
 }
 summary:hover { color: #8e1b10; }
-details img { width: 100%; height: auto; display: block; margin-bottom: 18px; }
-summary img { margin-top: 18px; }
+
+/* Row of visuals: same height, natural proportions, spanning the page.
+   script.js sets each image's width ratio automatically. */
+.collage {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 18px 0 36px;
+}
+.collage img {
+  flex: 1 1 0%;
+  min-width: 0;
+  height: auto;
+  display: block;
+}
+.collage .video {
+  flex: 1.778 1 0%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  position: relative;
+}
+.collage .video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+/* On phones, let visuals wrap onto two lines */
+@media (max-width: 700px) {
+  .collage { flex-wrap: wrap; }
+  .collage img, .collage .video { min-width: 40%; }
+}
+
+/* Hover photo on the work page */
+#hover-photo {
+  position: fixed;
+  pointer-events: none;
+  width: 260px;
+  opacity: 0;
+  transition: opacity .15s;
+  z-index: 10;
+}
+#hover-photo.visible { opacity: 1; }

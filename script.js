@@ -8,3 +8,49 @@ function setLang(l) {
 var saved = null;
 try { saved = localStorage.getItem('lang'); } catch (e) {}
 setLang(saved || (navigator.language.startsWith('es') ? 'es' : 'en'));
+
+// Photo rows: size each image by its proportions so a row has equal heights
+document.querySelectorAll('.collage img').forEach(function (img) {
+  function fit() {
+    if (img.naturalWidth) {
+      img.style.flex = (img.naturalWidth / img.naturalHeight) + ' 1 0%';
+    }
+  }
+  if (img.complete) fit(); else img.addEventListener('load', fit);
+});
+
+// Videos: start (muted) when a dropdown opens, stop when it closes
+document.querySelectorAll('details').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    d.querySelectorAll('.video[data-video-id]').forEach(function (v) {
+      var frame = v.querySelector('iframe');
+      if (d.open) {
+        var id = v.dataset.videoId;
+        var url = 'https://www.youtube.com/embed/' + id +
+          '?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1';
+        if (v.dataset.loop) url += '&loop=1&playlist=' + id;
+        frame.src = url;
+      } else {
+        frame.removeAttribute('src');
+      }
+    });
+  });
+});
+
+// Hover photo on the work page
+var photo = document.getElementById('hover-photo');
+if (photo) {
+  document.querySelectorAll('[data-photo]').forEach(function (link) {
+    link.addEventListener('mouseenter', function () {
+      photo.src = link.dataset.photo;
+      photo.classList.add('visible');
+    });
+    link.addEventListener('mousemove', function (e) {
+      photo.style.left = (e.clientX + 20) + 'px';
+      photo.style.top = (e.clientY + 20) + 'px';
+    });
+    link.addEventListener('mouseleave', function () {
+      photo.classList.remove('visible');
+    });
+  });
+}
