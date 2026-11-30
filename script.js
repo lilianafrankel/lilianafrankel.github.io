@@ -3,6 +3,7 @@ function setLang(l) {
     el.hidden = el.dataset.lang !== l;
   });
   document.documentElement.lang = l;
+  if (typeof snapCollages === 'function') snapCollages();
   try { localStorage.setItem('lang', l); } catch (e) {}
 }
 var saved = null;
@@ -42,6 +43,11 @@ document.querySelectorAll('details').forEach(function (d) {
 // Keep the text after each photo row on the lined-paper lines:
 // pad the bottom of every row so its height is a multiple of 36px
 function snapCollages() {
+  document.querySelectorAll('summary').forEach(function (s) {
+  s.style.height = 'auto';
+  var sh = s.getBoundingClientRect().height;
+  if (sh) s.style.height = (Math.max(1, Math.round(sh / 36)) * 36) + 'px';
+  });
   document.querySelectorAll('.collage').forEach(function (c) {
     c.style.marginBottom = '0px';
     c.style.removeProperty('--h');
