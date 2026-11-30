@@ -44,17 +44,25 @@ document.querySelectorAll('details').forEach(function (d) {
 function snapCollages() {
   document.querySelectorAll('.collage').forEach(function (c) {
     c.style.marginBottom = '0px';
-    var h = c.getBoundingClientRect().height;
-    if (!h) return;
-    c.style.marginBottom = (Math.ceil(h / 36 - 0.01) * 36 - h + 36) + 'px';
+    c.style.removeProperty('--h');
+    var W = c.clientWidth;
+    if (!W) return;
+    if (window.innerWidth > 700) {
+      var sum = 0, n = 0;
+      c.querySelectorAll('img, .video').forEach(function (el) {
+        var r = el.tagName === 'IMG'
+          ? (el.naturalWidth ? el.naturalWidth / el.naturalHeight : 0)
+          : 16 / 9;
+        if (r) { sum += r; n++; }
+      });
+      if (!n) return;
+      var h = Math.max(72, Math.round(((W - 8 * (n - 1)) / sum) / 36) * 36);
+      c.style.setProperty('--h', h + 'px');
+    }
+    var ch = c.getBoundingClientRect().height;
+    c.style.marginBottom = (Math.ceil(ch / 36 - 0.01) * 36 - ch + 36) + 'px';
   });
 }
-document.querySelectorAll('details').forEach(function (d) {
-  d.addEventListener('toggle', snapCollages);
-});
-window.addEventListener('resize', snapCollages);
-window.addEventListener('load', snapCollages);
-snapCollages();
 
 // Hover photo on the work page
 var photo = document.getElementById('hover-photo');
