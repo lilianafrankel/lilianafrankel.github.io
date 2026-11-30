@@ -74,16 +74,6 @@ main a:hover { color: #000; }
 .back { font-size: 30px; text-decoration: none; color: #888; }
 .back:hover { color: #000; }
 
-/* Header strip at the top of a project page (cropped). To show the whole
-   photo instead, change "height: 324px" to "height: auto". */
-.banner {
-  display: block;
-  width: 100%;
-  height: 324px;
-  object-fit: cover;
-  margin-bottom: 36px;
-}
-
 details { margin-bottom: 36px; }
 summary {
   font-family: "Courier New", Courier, monospace;
@@ -100,7 +90,7 @@ summary:hover { color: #8e1b10; }
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  margin: 18px 0 36px;
+  margin: 0 0 36px;
 }
 .collage img {
   flex: 1 1 0%;

@@ -14,6 +14,7 @@ document.querySelectorAll('.collage img').forEach(function (img) {
   function fit() {
     if (img.naturalWidth) {
       img.style.flex = (img.naturalWidth / img.naturalHeight) + ' 1 0%';
+      snapCollages();
     }
   }
   if (img.complete) fit(); else img.addEventListener('load', fit);
@@ -36,6 +37,23 @@ document.querySelectorAll('details').forEach(function (d) {
     });
   });
 });
+
+// Keep the text after each photo row on the lined-paper lines:
+// pad the bottom of every row so its height is a multiple of 36px
+function snapCollages() {
+  document.querySelectorAll('.collage').forEach(function (c) {
+    c.style.marginBottom = '0px';
+    var h = c.getBoundingClientRect().height;
+    if (!h) return;
+    c.style.marginBottom = (Math.ceil(h / 36 - 0.01) * 36 - h + 36) + 'px';
+  });
+}
+document.querySelectorAll('details').forEach(function (d) {
+  d.addEventListener('toggle', snapCollages);
+});
+window.addEventListener('resize', snapCollages);
+window.addEventListener('load', snapCollages);
+snapCollages();
 
 // Hover photo on the work page
 var photo = document.getElementById('hover-photo');
