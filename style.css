@@ -148,3 +148,6 @@ details[open] > summary::before {
   z-index: 10;
 }
 #hover-photo.visible { opacity: 1; }
+
+.dateline { margin: 0; color: #888; }
+.collage .video.vertical { flex: 0.5625 1 0%; aspect-ratio: 9 / 16; }
