@@ -58,7 +58,7 @@ function snapCollages() {
       c.querySelectorAll('img, .video').forEach(function (el) {
         var r = el.tagName === 'IMG'
           ? (el.naturalWidth ? el.naturalWidth / el.naturalHeight : 0)
-          : 16 / 9;
+          : (parseFloat(el.dataset.ratio) || 16 / 9);
         if (r) { sum += r; n++; }
       });
       if (!n) return;
